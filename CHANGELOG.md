@@ -6,6 +6,23 @@ All notable changes to `phil/invitations` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-16
+
+### Changed
+
+- `Contract\InvitationStoreInterface::accept()` and `decline()` take the hashes the link was found by, after the
+  invitation identifier; a store of the application adds them to the condition of its write.
+- Requires `phil/url` 0.2, the minor version published on 2026-12-15, and no earlier one.
+
+### Security
+
+- A link sent again no longer accepts nor declines: `accept()` and `decline()` found the invitation by its link, then
+  wrote by its identifier alone, so that a request holding the former link, leaked or forwarded, could still use a
+  place or decline the invitation after `resend()` had replaced it. Both stores now write only where the invitation
+  still has that link, in the same conditional `UPDATE` as the other conditions, and a member who accepted is told so
+  again only through the current link.
+- Requires `phil/access-links` 0.2.2-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.0-alpha - 2026-12-08
 
 ### Added

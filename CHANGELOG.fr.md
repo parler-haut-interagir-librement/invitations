@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b4be579cfa6bb5f63750ccb5454b1a7b52f583d9c69371dda1a1dd27f78f1fae -->
+<!-- phil-dev source-sha256=7694b656aa2037dd67b9fbdd6897abcdcfb0322559a890d8cb988ccb366bd50d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/invitations` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-16
+
+### Modifié
+
+- `Contract\InvitationStoreInterface::accept()` et `decline()` prennent les empreintes par lesquelles le lien a été
+  trouvé, après l'identifiant de l'invitation ; un magasin de l'application les ajoute à la condition de son écriture.
+- Exige `phil/url` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Un lien renvoyé n'accepte plus et ne décline plus : `accept()` et `decline()` trouvaient l'invitation par son lien,
+  puis écrivaient par son seul identifiant, si bien qu'une requête qui tenait l'ancien lien, fuité ou transféré,
+  pouvait encore prendre une place ou décliner l'invitation après que `resend()` l'avait remplacé. Les deux magasins
+  n'écrivent plus que là où l'invitation a encore ce lien, dans le même `UPDATE` conditionnel que les autres
+  conditions, et un membre qui a accepté ne se le fait redire que par le lien courant.
+- Exige `phil/access-links` 0.2.2-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.0-alpha - 2026-12-08
 
