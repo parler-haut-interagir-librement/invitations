@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1ace6f5324f510cea123a7ae4a082df30659eadbdaf1ccd734b50f1e5cfd4c01 -->
+<!-- phil-dev source-sha256=7d9da0e8baff9865a05d33925295f78abdfabf0a9ede8cf1ef3713b7c7ac5330 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `phil/invitations` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/access-links` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.2.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+- La documentation applique les droits dans la transaction d'`accept()`, pour qu'une adhésion qui échoue ne laisse pas une
+  acceptation qui n'a rien donné, et dit comment en rattraper une.
+
+### Sécurité
+
+- `Invitations::resend()` refuse une invitation personnelle dont l'adresse en tient une autre dans la même portée, en
+  attente ou acceptée, par `AlreadyInvited`, et une expirée au-delà de `maxPending`, par `QuotaExceeded`. Une invitation
+  expirée renvoyée donnait un second droit, plus large, à qui en avait accepté une autre, et dépassait la limite des
+  invitations en attente.
 
 ## 0.2.1-alpha - 2026-12-18
 
